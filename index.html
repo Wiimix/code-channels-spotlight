@@ -606,7 +606,10 @@
 .evolve-message>div{min-width:0}.evolve-message header{display:flex;gap:13px;align-items:baseline;margin-bottom:10px}.evolve-message header b{font-size:18px}.evolve-message time{font-size:12px;white-space:nowrap}
 .evolve-message p{font-size:21px;line-height:1.4;color:#f7f3f8;max-height:280px;overflow:hidden;transition:max-height .7s,opacity .5s}
 .evolve-design{background:#f8f8f8;color:#242424;border-radius:18px;padding:20px 24px;box-shadow:0 24px 55px #0008;overflow:hidden;opacity:0;transform:translateY(20px);transition:opacity .7s,transform .8s}
-.timeline-evolution:not([data-current-step="0"]) .evolve-design{opacity:1;transform:none}
+.timeline-evolution:is([data-current-step="1"],[data-current-step="2"],[data-current-step="3"],[data-current-step="4"]) .evolve-design{opacity:1;transform:none}
+.timeline-evolution:not([data-current-step]) .evolve-layout,
+.timeline-evolution[data-current-step="0"] .evolve-layout{opacity:0;pointer-events:none}
+.timeline-evolution[data-current-step="0"] .evolve-design{transition:none}
 .evolve-design h3{font-size:21px;font-weight:900;margin-bottom:16px;letter-spacing:-.025em;color:#202020}
 .evolve-event{display:flex;gap:13px;position:relative;max-height:52px;margin-bottom:0;overflow:hidden;transition:max-height 1s var(--ease),opacity .6s;min-height:0}
 .evolve-event::before{content:"";position:absolute;top:23px;bottom:2px;left:12px;border-left:2px dotted #d4d4d4}
@@ -1507,6 +1510,7 @@ function go(index,toStep=0){
   current=index;step=slides[index].dataset.scene==='challenges'?0:toStep;
   const next=slides[current];
   const sharedChannel=(old.classList.contains('collab-slide')&&next.classList.contains('decision-slide'))||(old.classList.contains('decision-slide')&&next.classList.contains('collab-slide'));
+  next.dataset.currentStep=String(step);
   next.classList.add('active');next.inert=false;next.setAttribute('aria-hidden','false');
   next.querySelectorAll('.animate-title').forEach(x=>x.classList.remove('title-ready'));
   reveal();update();titleIn(next);
